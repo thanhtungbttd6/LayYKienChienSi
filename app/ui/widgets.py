@@ -24,7 +24,7 @@ from PySide6.QtWidgets import (
 
 from app.ui import icons, shadow, sound, theme
 
-SHADOW_MARGIN = 20
+SHADOW_MARGIN = 12
 
 
 def label(text: str = "", role: str = "", wrap: bool = False) -> QLabel:
@@ -163,7 +163,7 @@ class PageHeader(QWidget):
     def __init__(self, title: str, subtitle: str, *actions: QWidget):
         super().__init__()
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(20, 18, 20, 0)
+        layout.setContentsMargins(12, 18, 12, 0)
         layout.setSpacing(10)
         texts = QVBoxLayout()
         texts.setSpacing(0)

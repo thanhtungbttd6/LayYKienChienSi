@@ -26,7 +26,7 @@ from app.sheet.reader import read_page
 
 FOLDER, FILES = "du-lieu-mau", "tep-mau"
 PHOTOS = "Ảnh phiếu chờ nhập"  # thư mục con của FILES
-VERSION = "1"  # đổi khi nội dung dữ liệu mẫu đổi, để bản cũ trên máy được tạo lại
+VERSION = "2"  # đổi khi nội dung dữ liệu mẫu đổi, để bản cũ trên máy được tạo lại
 _VERSION_FILE = "phien-ban.txt"
 UNIT_SIZES = (15, 15, 15)
 FAMILY = "Nguyễn Trần Lê Phạm Hoàng Vũ Đặng Bùi Đỗ Hồ Ngô Dương".split()

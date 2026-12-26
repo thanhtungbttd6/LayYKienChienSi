@@ -41,7 +41,7 @@ class SettingsPage(QWidget):
         self.db = database
         self._busy = busy
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(4, 0, 4, 0)
+        outer.setContentsMargins(12, 0, 12, 4)
         outer.setSpacing(0)
         self.save_button = button("Lưu thay đổi", "save", "primary", self.save)
         outer.addWidget(
@@ -49,7 +49,7 @@ class SettingsPage(QWidget):
         )
         content = QWidget()
         columns = QHBoxLayout(content)
-        columns.setContentsMargins(4, 0, 4, 8)
+        columns.setContentsMargins(0, 0, 0, 8)
         columns.setSpacing(0)
         left, right = QVBoxLayout(), QVBoxLayout()
         left.setSpacing(0)

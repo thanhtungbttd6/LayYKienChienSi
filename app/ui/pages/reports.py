@@ -41,7 +41,7 @@ class ReportsPage(QWidget):
         self.report: Report | None = None
         self._loading = True
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(4, 0, 4, 0)
+        outer.setContentsMargins(12, 0, 12, 4)
         outer.setSpacing(0)
         self.excel_button = button("Excel", "file-spreadsheet", on_click=self.save_excel)
         self.word_button = button("Word", "file-text", on_click=self.save_word)
@@ -54,7 +54,7 @@ class ReportsPage(QWidget):
         columns = QHBoxLayout()
         columns.setSpacing(0)
         side = Panel(padding=16)
-        side.setFixedWidth(372)
+        side.setFixedWidth(340)
         form = QWidget()
         body = QVBoxLayout(form)
         body.setContentsMargins(0, 0, 8, 0)

@@ -3,8 +3,8 @@
 from dataclasses import dataclass, field
 from datetime import date
 
-from app.core.questions import GRID, KINDS, SCALE, TEXT
-from app.core.statistics import QuestionStats, Summary, decimal, percent
+from app.core.questions import GRID, KINDS, RATING, SCALE, TEXT
+from app.core.statistics import QuestionStats, Summary, decimal, percent, short_name
 from app.core.surveys import Survey
 
 
@@ -123,13 +123,18 @@ def build(survey: Survey, summary: Summary, options: Options) -> Report:
         weak = [(n, s) for n, s in summary.weakest if s.rate is not None and s.rate < 0.8][:3]
         if weak:
             blocks.append(Paragraph("Các nội dung có tỷ lệ hài lòng thấp nhất:"))
-            blocks += [Paragraph(f"{n}: {percent(s.rate, 1)}", bullet=True) for n, s in weak]
+            blocks += [
+                Paragraph(f"{short_name(n)}: {percent(s.rate, 1)}", bullet=True) for n, s in weak
+            ]
         number = 3
     roman = ("", "I", "II", "III", "IV", "V")
     if options.details:
         blocks.append(Heading(f"{roman[number]}. KẾT QUẢ TỪNG CÂU HỎI"))
+        ratings = [s for s in summary.questions if s.question.kind == RATING]
+        if ratings:
+            blocks += _ratings(ratings)
         for item in summary.questions:
-            if item.question.kind != TEXT:
+            if item.question.kind not in (TEXT, RATING):
                 blocks += _question(item)
         number += 1
     if options.opinions:
@@ -146,6 +151,26 @@ def build(survey: Survey, summary: Summary, options: Options) -> Report:
     return Report("BÁO CÁO", f"{subtitle}\n({survey.name})", options, tuple(blocks))
 
 
+def _ratings(items: list[QuestionStats]) -> list:
+    """Gom các câu về mức hài lòng vào một bảng cho gọn."""
+    return [
+        Paragraph("Mức độ hài lòng từng nội dung (số người chọn)", italic=True),
+        Table(
+            ("Câu", "Nội dung", *SCALE, "Tỷ lệ hài lòng"),
+            tuple(
+                (
+                    str(item.index + 1),
+                    short_name(item.question.content),
+                    *map(str, item.scale.counts),
+                    percent(item.scale.rate),
+                )
+                for item in items
+            ),
+            (1.1, 4.0, 1.5, 1.5, 1.8, 1.4, 1.4, 1.5),
+        ),
+    ]
+
+
 def _question(item: QuestionStats) -> list:
     question = item.question
     title = Paragraph(
@@ -157,7 +182,7 @@ def _question(item: QuestionStats) -> list:
         return [
             title,
             Table(
-                ("Nội dung", *SCALE, "Hài lòng"),
+                ("Nội dung", *SCALE, "Tỷ lệ hài lòng"),
                 tuple(
                     (name, *map(str, scale.counts), percent(scale.rate))
                     for name, scale in item.scales

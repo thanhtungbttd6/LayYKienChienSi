@@ -44,7 +44,7 @@ class SurveyCard(HoverCard):
         self.survey = survey
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         row = QHBoxLayout()
-        row.setSpacing(18)
+        row.setSpacing(12)
         ring = Ring(72, 8)
         ring.set_value(survey.rate, theme.MOSS if survey.finished else theme.ACCENT)
         row.addWidget(ring)
@@ -119,7 +119,7 @@ class SurveyEditor(QWidget):
         self._touched = False
         self._layout: list = []
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(4, 0, 4, 0)
+        outer.setContentsMargins(12, 0, 12, 4)
         outer.setSpacing(0)
         self.create_button = button("Tạo đợt", "check", "primary", self.create)
         outer.addWidget(
@@ -298,7 +298,7 @@ class SurveysPage(QWidget):
         layout.addWidget(self.stack)
         listing = QWidget()
         outer = QVBoxLayout(listing)
-        outer.setContentsMargins(4, 0, 4, 0)
+        outer.setContentsMargins(12, 0, 12, 4)
         outer.setSpacing(0)
         outer.addWidget(
             PageHeader(
@@ -309,7 +309,7 @@ class SurveysPage(QWidget):
         )
         holder = QWidget()
         self.list = QVBoxLayout(holder)
-        self.list.setContentsMargins(8, 4, 8, 8)
+        self.list.setContentsMargins(0, 4, 0, 8)
         self.list.setSpacing(0)
         self.area = scroll(holder)
         outer.addWidget(self.area, 1)

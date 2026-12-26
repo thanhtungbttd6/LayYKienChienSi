@@ -3,7 +3,15 @@
 from html import escape
 
 from PySide6.QtCore import QRectF, QSizeF
-from PySide6.QtGui import QAbstractTextDocumentLayout, QColor, QFont, QPalette, QTextDocument
+from PySide6.QtGui import (
+    QAbstractTextDocumentLayout,
+    QColor,
+    QFont,
+    QPalette,
+    QTextCursor,
+    QTextDocument,
+    QTextFormat,
+)
 
 from app.reports.model import Bars, Heading, Paragraph, Report, Table
 from app.sheet.canvas import CENTER, GRAY, Canvas
@@ -95,6 +103,7 @@ def to_html(report: Report) -> str:
             parts.append(_bars(block))
     receivers = "<br>".join(map(escape, report.receivers))
     parts.append(
+        '<p style="font-size:4pt;">&nbsp;</p>'
         '<table width="100%" cellspacing="0" cellpadding="0" style="margin-top:14px;"><tr>'
         '<td width="45%" valign="top" style="font-size:11pt;">'
         f"<b><i>Nơi nhận:</i></b><br>{receivers}</td>"
@@ -121,7 +130,30 @@ class Pages:
         self.width, self.height = width, height
         self.document.setHtml(to_html(report))
         self.document.setPageSize(QSizeF(width, height))
+        self._headings = {b.text for b in report.blocks if isinstance(b, Heading)}
+        self._keep_tables_whole()
         self.count = self.document.pageCount()
+
+    def _keep_tables_whole(self) -> None:
+        """Bảng bị cắt giữa hai trang thì đẩy cả tên và bảng sang trang sau."""
+        layout = self.document.documentLayout()
+        block = self.document.begin()
+        while block.isValid():
+            following = block.next()
+            inside = QTextCursor(block).currentTable()
+            table = QTextCursor(following).currentTable() if following.isValid() else None
+            if table and not inside:
+                top = layout.blockBoundingRect(block).top()
+                bottom = layout.frameBoundingRect(table).bottom() - 1
+                fits = bottom - top < 0.6 * self.height
+                if fits and int(top // self.height) != int(bottom // self.height):
+                    before = block.previous()  # tên mục đứng ngay trên thì đi cùng
+                    heading = before.isValid() and before.text() in self._headings
+                    cursor = QTextCursor(before if heading else block)
+                    form = cursor.blockFormat()
+                    form.setPageBreakPolicy(QTextFormat.PageBreakFlag.PageBreak_AlwaysBefore)
+                    cursor.setBlockFormat(form)
+            block = following
 
     def draw(self, canvas: Canvas, page: int) -> None:
         painter = canvas.painter

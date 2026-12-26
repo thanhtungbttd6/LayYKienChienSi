@@ -94,6 +94,14 @@ def _choices(paper: Paper, index: int, row: int) -> tuple[int, ...]:
     return ()
 
 
+def short_name(content: str) -> str:
+    """Rút câu hỏi về mức hài lòng thành tên nội dung, để ghi trong bảng và báo cáo."""
+    text = content.strip().rstrip("?:. ")
+    for start in ("Đồng chí hài lòng ở mức nào về ", "Đồng chí có hài lòng về "):
+        text = text.removeprefix(start)
+    return text[:1].upper() + text[1:]
+
+
 def question_stats(index: int, question: Question, papers: Sequence[Paper]) -> QuestionStats:
     rows = [[0] * len(question.choices) for _ in range(question.row_count)]
     answered, opinions = 0, []

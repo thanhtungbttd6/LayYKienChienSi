@@ -28,16 +28,16 @@ from app.ui.widgets import SHADOW_MARGIN, PageHeader, Panel, button, label
 # (tiêu đề, khóa sắp xếp, độ rộng)
 COLUMNS = (
     ("STT", None, 56),
-    ("Họ và tên", "full_name", 268),
+    ("Họ và tên", "full_name", 250),
     ("Cấp bậc", "rank", 116),
     ("Chức vụ", "position", 140),
     ("Đơn vị", "sub_unit", 118),
     ("Tiểu đội", "squad", 108),
-    ("Quê quán", "hometown", 180),
+    ("Quê quán", "hometown", 130),
     ("Thao tác", None, 104),
 )
 NAME, RANK, ACTIONS = 1, 2, 7
-STRETCH = 6
+STRETCH, SPARE = 6, 3
 
 
 class SoldierDelegate(RowDelegate):
@@ -100,7 +100,7 @@ class SoldiersPage(QWidget):
         self._updating = False
 
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(4, 0, 4, 0)
+        outer.setContentsMargins(12, 0, 12, 4)
         outer.setSpacing(0)
         self.header = PageHeader(
             "Danh sách chiến sĩ",
@@ -138,7 +138,7 @@ class SoldiersPage(QWidget):
         panel.body.addLayout(filters)
 
         self.model = RowModel(COLUMNS, _cells)
-        self.table = RowTable(self.model, SoldierDelegate(), STRETCH)
+        self.table = RowTable(self.model, SoldierDelegate(), STRETCH, SPARE)
         self.delegate = self.table.delegate
         self.delegate.triggered.connect(self._act)
         self.table.opened.connect(self.edit)
@@ -177,7 +177,7 @@ class SoldiersPage(QWidget):
         box = QComboBox()
         box.setAccessibleName(name)
         box.setToolTip(name)
-        box.setMinimumWidth(120)
+        box.setMinimumWidth(104)
         box.setMaxVisibleItems(12)
         box.currentIndexChanged.connect(self._apply)
         return box

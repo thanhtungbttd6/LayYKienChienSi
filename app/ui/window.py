@@ -187,7 +187,7 @@ class Sidebar(QFrame):
 
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
-        self.art.setVisible(self.height() > 660)
+        self.art.setVisible(self.height() > 640)
         self.layout().activate()
         if current := self._current():
             self._slide.stop()
@@ -263,6 +263,10 @@ class MainWindow(QWidget):
             QShortcut(QKeySequence(f"Ctrl+{number}"), self, lambda k=key: self.open(k))
         self._closing = False
         self.open("home")
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self.sidebar.setFixedWidth(232 if self.width() >= 1280 else 204)
 
     def refresh_badge(self) -> None:
         """Số phiếu đang chờ duyệt, ghi cạnh mục Nhập phiếu."""

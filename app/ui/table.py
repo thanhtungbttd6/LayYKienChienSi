@@ -228,7 +228,10 @@ class RowTable(QTableView):
     opened = Signal(int)
     sorted = Signal(int)
 
-    def __init__(self, model: RowModel, delegate: RowDelegate, stretch: int):
+    def __init__(
+        self, model: RowModel, delegate: RowDelegate, stretch: int, spare: int | None = None
+    ):
+        """`stretch`: cột giãn hết phần thừa. `spare`: cột ẩn đi khi màn hình hẹp."""
         super().__init__()
         self.setModel(model)
         self.delegate = delegate
@@ -242,11 +245,11 @@ class RowTable(QTableView):
         self.verticalHeader().hide()
         self.verticalHeader().setDefaultSectionSize(delegate.row_height)
         self.doubleClicked.connect(self._double_clicked)
+        self._stretch, self._spare = stretch, spare
         header = self.horizontalHeader()
         header.setMinimumSectionSize(56)
         header.setHighlightSections(False)
-        for index, (_, _, width) in enumerate(model.columns):
-            self.setColumnWidth(index, width)
+        self._fit()
         header.setSectionResizeMode(stretch, QHeaderView.ResizeMode.Stretch)
         header.setSectionsClickable(True)
         header.setSortIndicatorShown(True)
@@ -256,10 +259,27 @@ class RowTable(QTableView):
         if index.column() != index.model().columnCount() - 1:
             self.opened.emit(index.row())
 
+    def _fit(self) -> None:
+        """Bề rộng cột mặc định; màn hình hẹp thì thu các cột có chữ cho vừa."""
+        columns = self.model().columns
+        if self._spare is not None:
+            self.setColumnHidden(self._spare, self.viewport().width() < 900)
+        used = [c for i, c in enumerate(columns) if not self.isColumnHidden(i)]
+        fixed = sum(width for _, key, width in used if key is None)
+        rest = sum(width for _, key, width in used if key)
+        scale = max(0.6, min(1.0, (self.viewport().width() - fixed) / rest))
+        for index, (_, key, width) in enumerate(columns):
+            if index != self._stretch:
+                self.setColumnWidth(index, round(width * scale) if key else width)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        if event.size().width() != event.oldSize().width():
+            self._fit()
+
     def restore(self) -> None:
         """Bỏ chọn, cuộn về đầu và trả lại bề rộng cột ban đầu."""
-        for index, (_, _, width) in enumerate(self.model().columns):
-            self.setColumnWidth(index, width)
+        self._fit()
         self.clearSelection()
         self.setCurrentIndex(QModelIndex())
         self.scrollToTop()

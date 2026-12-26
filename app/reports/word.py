@@ -44,8 +44,21 @@ def _shade(cell, color: str) -> None:
     cell._tc.get_or_add_tcPr().append(shade)
 
 
+def _gap(cell) -> None:
+    """Viền trắng dày trên dưới, để các thanh biểu đồ tách nhau."""
+    borders = OxmlElement("w:tcBorders")
+    for side in ("top", "bottom"):
+        line = OxmlElement(f"w:{side}")
+        for name, value in (("val", "single"), ("sz", "36"), ("space", "0"), ("color", "FFFFFF")):
+            line.set(qn(f"w:{name}"), value)
+        borders.append(line)
+    cell._tc.get_or_add_tcPr().insert_element_before(borders, "w:shd", "w:vAlign")
+
+
 def _set_widths(table, widths) -> None:
     table.autofit = False
+    for column, width in zip(table.columns, widths, strict=True):
+        column.width = Cm(width)  # LibreOffice và WPS chỉ đọc bề rộng này
     for row in table.rows:
         for cell, width in zip(row.cells, widths, strict=True):
             cell.width = Cm(width)
@@ -72,7 +85,9 @@ def _table(doc, block: Table) -> None:
             cell = table.cell(number, index)
             cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
             side = LEFT if index in block.left and number else CENTER
-            _paragraph(cell, value, side, 1, 1, first=True, size=12, bold=bold)
+            text = _paragraph(cell, value, side, 1, 1, first=True, size=12, bold=bold)
+            # Bảng ngắn thì giữ trọn trên một trang.
+            text.paragraph_format.keep_with_next = number < len(rows) <= 14
             if number == 0:
                 _shade(cell, "EDEFF2")
     _paragraph(doc, "", after=0, size=6)
@@ -90,9 +105,11 @@ def _bars(doc, block: Bars) -> None:
         _paragraph(cells[0], name, LEFT, 2, 2, first=True, size=12)
         bar = cells[1].merge(cells[filled]) if filled > 1 else cells[1]
         _shade(bar, "E9B93A")
+        _gap(bar)
         if filled < steps:
             rest = cells[filled + 1].merge(cells[steps]) if filled + 1 < steps else cells[steps]
             _shade(rest, "EEF0F3")
+            _gap(rest)
         text = f"{100 * value:.1f}%".replace(".", ",")
         _paragraph(cells[-1], text, LEFT, 2, 2, first=True, size=12, bold=True)
         cells[-1].vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
@@ -102,7 +119,7 @@ def _bars(doc, block: Bars) -> None:
 def _head(doc, report: Report) -> None:
     o = report.options
     table = doc.add_table(rows=1, cols=2)
-    _set_widths(table, [6.5, 10.0])
+    _set_widths(table, [6.0, 10.5])
     left, right = table.rows[0].cells
     _paragraph(left, o.superior.upper(), first=True, size=12)
     _paragraph(left, o.unit.upper(), size=12, bold=True, underline=True)

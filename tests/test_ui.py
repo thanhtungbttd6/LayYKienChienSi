@@ -1,13 +1,18 @@
 """Đi hết luồng chính trên giao diện, như người dùng làm."""
 
+import pytest
 from docx import Document
 from openpyxl import load_workbook
+from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 
+from app.core.marks import Answer
+from app.core.questions import KINDS
 from app.core.surveys import DONE, REVIEW
 from app.demo import FILES
 from app.ui import dialogs, printing
 from app.ui.pages.scan_dialogs import ReviewDialog
+from app.ui.pages.template_dialogs import QuestionDialog, SaveTemplateDialog
 
 
 def wait(page):
@@ -111,3 +116,73 @@ def test_settings_save(window):
     assert window.settings.dirty
     window.settings.save()
     assert window.db.get_setting("unit") == "Đại đội 1" and not window.settings.dirty
+
+
+@pytest.mark.parametrize("kind", list(KINDS))
+def test_write_each_kind_of_question(window, kind):
+    dialog = QuestionDialog(window)
+    dialog.show()
+    dialog.tiles[kind].click()
+    dialog.save()
+    assert dialog.error.text() and dialog.result_question is None  # chưa có nội dung
+    dialog.content.setPlainText("Câu tự đặt")
+    for number, edit in enumerate(dialog.options.edits):
+        edit.setText(f"Mục {number}")
+    dialog.save()
+    assert dialog.result_question.kind == kind
+    assert dialog.result_question.content == "Câu tự đặt"
+
+
+def test_enter_in_options_adds_a_line_instead_of_saving(window):
+    dialog = QuestionDialog(window)
+    dialog.show()
+    dialog.content.setPlainText("Câu tự đặt")
+    for edit in dialog.options.edits:
+        edit.setText(f"Mục {len(edit.accessibleName())}")
+    count = len(dialog.options.edits)
+    QTest.keyClick(dialog.options.edits[-1], Qt.Key.Key_Return)
+    assert dialog.isVisible() and len(dialog.options.edits) == count + 1
+    dialog.close()
+
+
+def test_custom_template_is_saved_and_used(demo, monkeypatch):
+    page = demo.templates
+    demo.open("templates")
+    page.open_editor(None)
+    answers = iter([page.repo.templates()[0].questions[0], page.repo.templates()[0].questions[1]])
+    monkeypatch.setattr(page.editor, "_open", lambda question: next(answers))
+    page.editor.add()
+    page.editor.add()
+    assert page.editor.dirty
+
+    def accept(dialog):
+        dialog.name.setText("Mẫu của tôi")
+        return True
+
+    monkeypatch.setattr(SaveTemplateDialog, "exec", accept)
+    assert page.editor.save() and not page.editor.dirty
+    mine = next(t for t in page.repo.templates() if not t.builtin)
+    assert mine.name == "Mẫu của tôi" and len(mine.questions) == 2
+    demo._create_survey(mine.id)
+    assert demo.surveys.editor.template.currentData() == mine.id
+
+
+def test_approving_untyped_handwriting_asks_first(demo, monkeypatch):
+    repo = demo.surveys_repo
+    survey = repo.surveys()[0]
+    paper = repo.papers(survey.id)[0]
+    answers = [Answer.blank(q) for q in survey.questions]
+    answers[0] = Answer(((1,),))
+    last = len(answers) - 1
+    pages = range(survey.page_count)
+    repo.save(paper.id, answers, {last: "có chữ viết tay, cần gõ lại"}, pages, False)
+    asked = []
+    monkeypatch.setattr(dialogs, "confirm", lambda *a, **k: asked.append(a[2]))
+    dialog = ReviewDialog(demo.scan, repo, survey, [repo.paper(paper.id)], 0)
+    dialog.show()
+    dialog.confirm()
+    assert asked == ["Chưa gõ lại chữ viết tay"] and repo.paper(paper.id).status == REVIEW
+    dialog._typed(last, "Thêm rau xanh")
+    dialog.confirm()
+    assert repo.paper(paper.id).answers[last].text == "Thêm rau xanh"
+    assert repo.paper(paper.id).status == DONE

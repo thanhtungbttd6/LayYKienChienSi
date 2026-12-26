@@ -201,7 +201,7 @@ class ScanPage(QWidget):
         self.setAcceptDrops(True)
 
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(4, 0, 4, 0)
+        outer.setContentsMargins(12, 0, 12, 4)
         outer.setSpacing(0)
         self.folder_button = button("Cả thư mục", "folder-open", on_click=self.pick_folder)
         self.import_button = button("Chọn ảnh phiếu", "images", "primary", self.pick)
@@ -214,7 +214,7 @@ class ScanPage(QWidget):
             )
         )
         tiles = QHBoxLayout()
-        tiles.setContentsMargins(24, 14, 24, 0)
+        tiles.setContentsMargins(12, 14, 12, 0)
         tiles.setSpacing(12)
         self.tiles: dict[str, StatusTile] = {}
         for status in (ABSENT, PARTIAL, REVIEW, DONE):

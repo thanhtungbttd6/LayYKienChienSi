@@ -127,9 +127,11 @@ def _options(canvas: Canvas, items: list, index: int, question: Question, y: flo
     """Phương án ngắn xếp nhiều cột cho đỡ tốn giấy. Ô ý kiến khác nằm riêng dòng cuối."""
     x0, width = CONTENT_X + INDENT, CONTENT_WIDTH - INDENT
     label = BOX + 2.5  # khoảng từ mép ô đến chữ
-    longest = max(canvas.text_width(text, SIZE) for text in question.options) + label + 3
+    longest = max(canvas.text_width(text, SIZE) for text in question.options) + label + 5
     columns = next((n for n in (4, 3, 2) if longest <= width / n), 1)
     columns = min(columns, len(question.options))
+    if columns == 3 and len(question.options) == 4:
+        columns = 2  # hai hàng đều nhau thay vì ba và một
     cell = width / max(columns, 2) if columns > 1 else width
     for start in range(0, len(question.options), columns):
         row = question.options[start : start + columns]

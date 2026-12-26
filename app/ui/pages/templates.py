@@ -94,8 +94,13 @@ class QuestionRow(QFrame):
         if question.options:
             note += f", {len(question.choices if not question.scaled else question.options)} "
             note += "nội dung" if question.scaled else "ô"
-        texts.addWidget(label(f"{question.topic}  ·  {note}", "muted"))
+        about = label(f"{question.topic}  ·  {note}", "muted")
+        about.setMinimumWidth(1)
+        texts.addWidget(about)
         layout.addLayout(texts, 1)
+        tools = QHBoxLayout()
+        tools.setSpacing(0)
+        layout.addLayout(tools)
         for name, icon, tip, enabled in (
             ("up", "arrow-up", "Đưa lên", index > 0),
             ("down", "arrow-down", "Đưa xuống", not last),
@@ -105,7 +110,7 @@ class QuestionRow(QFrame):
         ):
             item = button("", icon, "tiny", lambda n=name: self.act.emit(n, index), tip)
             item.setEnabled(enabled)
-            layout.addWidget(item)
+            tools.addWidget(item)
 
     def mouseDoubleClickEvent(self, event) -> None:
         self.act.emit("edit", self._index)
@@ -125,7 +130,7 @@ class Editor(QWidget):
         self.questions: list[Question] = []
         self._saved: list[Question] = []
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(4, 0, 4, 0)
+        outer.setContentsMargins(12, 0, 12, 4)
         outer.setSpacing(0)
         self.save_button = button("Lưu biểu mẫu", "save", "primary", self.save)
         self.use_button = button("Dùng cho đợt mới", "clipboard-list", on_click=self._use)
@@ -340,7 +345,7 @@ class TemplatesPage(QWidget):
         layout.addWidget(self.stack)
         library = QWidget()
         outer = QVBoxLayout(library)
-        outer.setContentsMargins(4, 0, 4, 0)
+        outer.setContentsMargins(12, 0, 12, 4)
         outer.setSpacing(0)
         outer.addWidget(
             PageHeader(
@@ -351,7 +356,7 @@ class TemplatesPage(QWidget):
         )
         holder = QWidget()
         self.grid = QGridLayout(holder)
-        self.grid.setContentsMargins(8, 4, 8, 8)
+        self.grid.setContentsMargins(0, 4, 0, 8)
         self.grid.setSpacing(0)
         self.area = scroll(holder)
         outer.addWidget(self.area, 1)

@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (
 )
 
 from app.core.questions import GRID, KINDS, TEXT, TOPICS
-from app.core.statistics import QuestionStats, Summary, decimal, percent, summarize
+from app.core.statistics import QuestionStats, Summary, decimal, percent, short_name, summarize
 from app.core.vietnamese import contains_words
 from app.ui import icons, theme
 from app.ui.charts import BarChart, Ring, ScaleChart, ScaleLegend
@@ -107,7 +107,7 @@ class StatsPage(QWidget):
         self.view = SUMMARY
         self._updating = False
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(4, 0, 4, 0)
+        outer.setContentsMargins(12, 0, 12, 4)
         outer.setSpacing(0)
         self.report_button = button(
             "Xem báo cáo",
@@ -120,7 +120,7 @@ class StatsPage(QWidget):
         )
         self.tools = QWidget()
         tools = QHBoxLayout(self.tools)
-        tools.setContentsMargins(24, 14, 24, 0)
+        tools.setContentsMargins(12, 14, 12, 0)
         tools.setSpacing(8)
         self.tabs = []
         for index, text in enumerate(("Tổng hợp", "Từng câu hỏi", "Ý kiến viết tay")):
@@ -131,7 +131,7 @@ class StatsPage(QWidget):
         tools.addStretch()
         self.survey_box = QComboBox()
         self.survey_box.setAccessibleName("Đợt lấy ý kiến")
-        self.survey_box.setMinimumWidth(270)
+        self.survey_box.setMinimumWidth(210)
         self.survey_box.currentIndexChanged.connect(self._survey_changed)
         tools.addWidget(self.survey_box)
         self.unit_box = QComboBox()
@@ -144,7 +144,7 @@ class StatsPage(QWidget):
         outer.addWidget(self.content, 1)
         holder = QWidget()
         self.body = QVBoxLayout(holder)
-        self.body.setContentsMargins(4, 0, 4, 8)
+        self.body.setContentsMargins(0, 0, 0, 8)
         self.body.setSpacing(0)
         self.area = scroll(holder)
         self.content.addWidget(self.area)
@@ -241,7 +241,7 @@ class StatsPage(QWidget):
             if any(i.question.scaled for i in self.summary.questions):
                 box = QWidget()
                 row = QHBoxLayout(box)
-                row.setContentsMargins(24, 12, 24, 0)
+                row.setContentsMargins(12, 12, 12, 0)
                 row.addWidget(ScaleLegend())
                 self.body.addWidget(box)
             for item in self.summary.questions:
@@ -323,7 +323,7 @@ class StatsPage(QWidget):
         layout = QHBoxLayout(row)
         layout.setContentsMargins(12, 8, 12, 8)
         layout.setSpacing(10)
-        text = label(name, "", wrap=True)
+        text = label(short_name(name), "", wrap=True)
         layout.addWidget(text, 1)
         role = "chip-error" if scale.rate < 0.5 else "chip-warning" if scale.rate < 0.8 else "chip"
         layout.addWidget(label(percent(scale.rate), role))
