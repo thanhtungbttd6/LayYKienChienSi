@@ -21,6 +21,7 @@ from app.data.roster_repository import RosterRepository
 from app.data.survey_repository import SurveyRepository
 from app.data.template_repository import builtin_templates
 from app.demo import photos
+from app.paths import ROOT
 from app.sheet import compose as sc
 from app.sheet.reader import read_page
 
@@ -120,10 +121,14 @@ def answer(question: Question, rng, mood: float) -> Answer:
 def create_demo(folder: Path, progress: Progress = lambda *_: None) -> None:
     """Tạo mới toàn bộ dữ liệu mẫu trong `folder`. Chỉ thay thư mục cũ khi đã tạo xong."""
     folder = Path(folder)
+    ready = ROOT / FOLDER  # bản cài đặt mang sẵn dữ liệu mẫu đã dựng
     building = folder.with_name(folder.name + ".tam")
     shutil.rmtree(building, ignore_errors=True)
     try:
-        _build(building, progress)
+        if ready != folder and is_current(ready):
+            shutil.copytree(ready, building)
+        else:
+            _build(building, progress)
         old = folder.with_name(folder.name + ".cu")
         shutil.rmtree(old, ignore_errors=True)
         if folder.exists():

@@ -29,7 +29,7 @@ app/reports/     nội dung báo cáo (model) và cách xuất: HTML/PDF, Word, 
 app/demo/        dữ liệu mẫu và ảnh phiếu giả
 app/ui/          cửa sổ, trang, thành phần dùng chung, theme.py
 assets/          phông chữ, icon SVG, hình minh họa, âm thanh, câu hỏi mẫu
-tools/           chạy từ mã nguồn, tạo icon, chụp màn hình
+tools/           chạy từ mã nguồn, đóng gói, cấp license, tạo icon, chụp màn hình
 tests/
 ```
 
@@ -44,6 +44,12 @@ tests/
 - Tỷ lệ thu phiếu = số phiếu đã duyệt ÷ số người trong đợt.
 - Chiến sĩ đã có phiếu thì không xóa hẳn, chỉ ẩn khỏi danh sách.
 - Phục hồi: kiểm tra bản sao ở thư mục tạm, lưu dữ liệu hiện tại vào `backups`, rồi mới thay.
+
+## License key
+
+- Chỉ bản đóng gói hỏi key (`app/activation.py`). Key là chữ ký Ed25519 trên UUID của máy, mở đầu bằng `YK-`; phần mềm chỉ chứa khóa công khai (`app/license_public.py`, tự sinh khi đóng gói, không commit).
+- Khóa bí mật và sổ cấp key nằm ngoài mã nguồn, trên máy người cấp. Không bao giờ đưa vào Git, bộ cài hay nhật ký.
+- Không đổi `_MESSAGE`, `PREFIX` trong `core/license.py` và `AppId` trong `installer.iss`: đổi thì key đã cấp hoặc việc cài đè bản cũ bị hỏng.
 
 ## Phiếu và đọc ảnh
 

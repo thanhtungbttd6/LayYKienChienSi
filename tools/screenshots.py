@@ -22,6 +22,7 @@ from PySide6.QtWidgets import QApplication  # noqa: E402
 from app.data.database import Database  # noqa: E402
 from app.demo import FILES, create_demo  # noqa: E402
 from app.ui import dialogs, sound, theme  # noqa: E402
+from app.ui.activation import ActivationWindow  # noqa: E402
 from app.ui.pages.scan_dialogs import ReviewDialog  # noqa: E402
 from app.ui.pages.soldier_dialogs import SoldierDialog, SubUnitsDialog  # noqa: E402
 from app.ui.pages.survey_dialogs import AddPeopleDialog, PrintDialog  # noqa: E402
@@ -131,3 +132,12 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
     shot("81-thong-bao")
     window.force_close()
     database.close()
+
+window = ActivationWindow("4C4C4544-0051-3510-8052-B4C04F4A3732", lambda key: False, print)
+window.resize(int(width), int(height))
+window.show()
+shot("90-kich-hoat")
+window.key.setPlainText("YK-ABCDE-FGHIJ")
+window.activate()
+shot("91-key-sai")
+window.close()

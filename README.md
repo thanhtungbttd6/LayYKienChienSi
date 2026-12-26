@@ -57,6 +57,30 @@ Bấm **Dữ liệu mẫu** ở cuối thanh bên trái. Phần mềm tạo 45 c
 - Phiếu đọc từ ảnh phải được cán bộ **duyệt** mới tính vào thống kê.
 - Phiếu có ghi tên nên kết quả gắn với từng người. Cần giữ kín phiếu giấy và tệp dữ liệu.
 
+## Tạo bộ cài gửi khách
+
+Làm trên máy Windows đã chạy được `chay.bat`, cần có mạng.
+
+1. `git pull`, rồi bấm đúp **`dong-goi.bat`** và đợi vài phút.
+2. Máy chưa có [Inno Setup](https://jrsoftware.org/isdl.php) thì cửa sổ lệnh hỏi, gõ `C` rồi Enter để tự cài. Chỉ cần làm một lần.
+3. Gửi khách tệp `dist\CaiDat-LayYKienChienSi-1.0.0.exe`. Bộ cài có sẵn dữ liệu mẫu, không cần Python và không cần quyền quản trị.
+
+Không cài Inno Setup thì kết quả là tệp `.zip`: khách giải nén rồi mở `LayYKienChienSi.exe`.
+
+Ra bản mới: tăng `__version__` trong `app/__init__.py` rồi đóng gói lại. Khách cài đè, dữ liệu và license vẫn giữ nguyên.
+
+### Cấp license key
+
+Mỗi key chỉ dùng cho một máy, gắn với UUID của máy và kiểm tra không cần mạng. Key mở đầu bằng `YK-`, không dùng lẫn với NhanThucChinhTri.
+
+1. Khách mở phần mềm lần đầu, bấm **Sao chép** rồi gửi UUID cho bạn.
+2. Bạn bấm đúp **`cap-license.bat`**, dán UUID, bấm **Tạo key**.
+3. Gửi khách key hoặc tệp `license.key`. Khách dán vào rồi bấm **Kích hoạt**.
+
+Khóa bí mật tự sinh ở lần chạy đầu, nằm trong `%LOCALAPPDATA%\LayYKienChienSi-CapLicense`, cùng sổ các key đã cấp. **Hãy chép thư mục này ra USB cất riêng, không gửi cho ai và không đưa lên GitHub.** Mất khóa thì không cấp thêm được key cho các bản đã gửi. Đóng gói ở máy khác thì chép thư mục này sang trước, để key cũ vẫn dùng được.
+
+Chạy từ mã nguồn thì không hỏi key, vì vậy **nên để kho mã ở chế độ riêng tư**.
+
 ## Dữ liệu
 
 Phần mềm không kết nối mạng. Dữ liệu nằm trong `%LOCALAPPDATA%\LayYKienChienSi`; thư mục `backups` ở đó giữ bản sao của 10 ngày dùng gần nhất (không kèm ảnh). Bản sao lưu đầy đủ: **Cài đặt > Sao lưu ngay**.

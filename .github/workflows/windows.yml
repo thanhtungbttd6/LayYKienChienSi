@@ -11,7 +11,7 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       PYTHONUTF8: "1"
     steps:
@@ -39,6 +39,48 @@ jobs:
       - run: .venv\Scripts\python -m pytest -q
       - name: Chụp màn hình trên Windows
         run: .venv\Scripts\python tools/screenshots.py anh
+      - name: Tạo bộ cài bằng dong-goi.bat
+        shell: cmd
+        run: call dong-goi.bat
+      - name: Cài thử, kích hoạt bằng key và gỡ cài đặt
+        shell: pwsh
+        run: |
+          $programs = "$env:LOCALAPPDATA/Programs/LayYKienChienSi"
+          $folder = "$env:LOCALAPPDATA/LayYKienChienSi"
+          function Open-App {
+            $app = Start-Process "$programs/LayYKienChienSi.exe" -PassThru
+            Start-Sleep 12
+            if ($app.HasExited) { throw "Ứng dụng tự thoát với mã $($app.ExitCode)" }
+            $app.Refresh()
+            $title = $app.MainWindowTitle
+            Stop-Process $app
+            Start-Sleep 2
+            $title
+          }
+          $setup = Get-Item dist/CaiDat-*.exe
+          "Bộ cài: $($setup.Name), $([math]::Round($setup.Length / 1MB)) MB"
+          $done = Start-Process $setup /VERYSILENT, /SUPPRESSMSGBOXES -Wait -PassThru
+          if ($done.ExitCode) { throw "Bộ cài báo lỗi $($done.ExitCode)" }
+          Remove-Item $folder -Recurse -Force -ErrorAction SilentlyContinue
+          $title = Open-App
+          if ($title -notlike "Kích hoạt*") { throw "Chưa kích hoạt mà mở được: $title" }
+          if (Test-Path "$folder/data.db") { throw "Chưa kích hoạt mà đã tạo dữ liệu" }
+          $python = ".venv/Scripts/python"
+          & $python tools/license_tool.py --uuid 4C4C4544-0051-3510-8052-B4C04F4A3732 --ra "$folder/license.key" | Out-Null
+          $title = Open-App
+          if ($title -notlike "Kích hoạt*") { throw "Key của máy khác mà mở được: $title" }
+          $uuid = (Get-CimInstance Win32_ComputerSystemProduct).UUID
+          & $python tools/license_tool.py --uuid $uuid --ra "$folder/license.key" | Out-Null
+          $title = Open-App
+          if ($title -ne "Lấy ý kiến chiến sĩ") { throw "Key đúng mà không mở được: $title" }
+          if (-not (Test-Path "$folder/data.db")) { throw "Chưa tạo tệp dữ liệu" }
+          if ((Get-Item "$folder/app.log").Length -gt 0) { Get-Content "$folder/app.log"; throw "Có lỗi trong nhật ký" }
+          if (-not (Test-Path "$programs/_internal/du-lieu-mau/data.db")) { throw "Bộ cài thiếu dữ liệu mẫu" }
+          if (Get-ChildItem $programs -Recurse -Filter "khoa-bi-mat*") { throw "Lộ khóa bí mật trong bộ cài" }
+          Start-Process "$programs/unins000.exe" /VERYSILENT -Wait
+          Start-Sleep 5
+          if (Test-Path "$programs/LayYKienChienSi.exe") { throw "Gỡ cài đặt chưa sạch" }
+          if (-not (Test-Path "$folder/data.db")) { throw "Gỡ cài đặt làm mất dữ liệu" }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

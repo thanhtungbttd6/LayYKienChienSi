@@ -14,3 +14,4 @@ platformdirs==4.16.0              # Tìm thư mục dữ liệu trên Windows
 # --- Phát triển ---
 pytest==9.2.0
 ruff==0.17.8
+pyinstaller==6.22.3               # Đóng gói bản cài đặt
