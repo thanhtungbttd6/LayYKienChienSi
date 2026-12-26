@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Dữ liệu thật: không bao giờ đưa lên GitHub
+/data/
+*.db
+*.db-*
+*.xlsx
+*.xls
+*.docx
+*.doc
+*.pdf
+*.jpg
+*.jpeg
+*.heic
+*.zip
+
+# Công cụ
+.idea/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

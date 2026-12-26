@@ -1,0 +1,47 @@
+name: Bản Windows
+
+on:
+  push:
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Chạy chay.bat hai lần như người dùng
+        shell: cmd
+        run: |
+          call chay.bat --chi-cai-dat || exit /b 1
+          call chay.bat --chi-cai-dat || exit /b 1
+      - name: Mở phần mềm thật
+        shell: pwsh
+        run: |
+          $app = Start-Process .venv/Scripts/python.exe main.py -PassThru
+          Start-Sleep 12
+          if ($app.HasExited) { throw "Ứng dụng tự thoát với mã $($app.ExitCode)" }
+          $folder = "$env:LOCALAPPDATA/LayYKienChienSi"
+          if (-not (Test-Path "$folder/data.db")) { throw "Chưa tạo tệp dữ liệu" }
+          Stop-Process $app
+          if ((Get-Item "$folder/app.log").Length -gt 0) { Get-Content "$folder/app.log"; throw "Có lỗi trong nhật ký" }
+      - run: .venv\Scripts\python -m ruff check .
+      - run: .venv\Scripts\python -m pytest -q
+      - name: Chụp màn hình trên Windows
+        run: .venv\Scripts\python tools/screenshots.py anh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: anh-man-hinh
+          path: anh
+          if-no-files-found: ignore

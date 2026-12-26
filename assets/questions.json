@@ -1,0 +1,825 @@
+{
+ "questions": {
+  "Ăn uống, nuôi dưỡng": [
+   {
+    "kind": "rating",
+    "content": "Đồng chí hài lòng ở mức nào về chất lượng bữa ăn hằng ngày của đơn vị?"
+   },
+   {
+    "kind": "grid",
+    "content": "Đồng chí đánh giá từng nội dung sau của nhà ăn:",
+    "options": [
+     "Món ăn hợp khẩu vị, được thay đổi thường xuyên",
+     "Khẩu phần đủ no",
+     "Vệ sinh nhà ăn, dụng cụ chia ăn",
+     "Nước uống bảo đảm đủ và sạch",
+     "Thái độ phục vụ của tổ nuôi quân"
+    ]
+   },
+   {
+    "kind": "single",
+    "content": "Bữa ăn nào đồng chí thấy cần cải thiện nhất?",
+    "options": [
+     "Bữa sáng",
+     "Bữa trưa",
+     "Bữa tối",
+     "Không cần cải thiện"
+    ]
+   },
+   {
+    "kind": "multi",
+    "content": "Theo đồng chí, bữa ăn cần cải thiện điều gì?",
+    "options": [
+     "Thêm rau xanh",
+     "Thêm món mặn",
+     "Đổi món thường xuyên hơn",
+     "Thức ăn nóng hơn",
+     "Nêm nếm vừa miệng hơn"
+    ],
+    "other": true
+   },
+   {
+    "kind": "yesno",
+    "content": "Thực đơn và tiêu chuẩn ăn có được công khai hằng ngày không?",
+    "options": [
+     "Có",
+     "Không"
+    ]
+   },
+   {
+    "kind": "single",
+    "content": "Đồng chí có được ăn đủ no trong các bữa chính không?",
+    "options": [
+     "Luôn đủ no",
+     "Phần lớn đủ no",
+     "Thỉnh thoảng còn đói",
+     "Thường xuyên còn đói"
+    ]
+   },
+   {
+    "kind": "yesno",
+    "content": "Khi ốm, đồng chí có được bảo đảm chế độ ăn dành cho người ốm không?",
+    "options": [
+     "Có",
+     "Không"
+    ]
+   },
+   {
+    "kind": "text",
+    "content": "Đồng chí có đề xuất gì để nâng cao chất lượng bữa ăn?",
+    "lines": 4
+   }
+  ],
+  "Quân trang, vật dụng": [
+   {
+    "kind": "rating",
+    "content": "Đồng chí hài lòng ở mức nào về chất lượng quân trang được cấp phát?"
+   },
+   {
+    "kind": "grid",
+    "content": "Đồng chí đánh giá từng loại quân trang, vật dụng sau:",
+    "options": [
+     "Quân phục",
+     "Giày, dép",
+     "Chăn, màn, chiếu, gối",
+     "Đồ dùng vệ sinh cá nhân"
+    ]
+   },
+   {
+    "kind": "single",
+    "content": "Quân trang được cấp có vừa cỡ với đồng chí không?",
+    "options": [
+     "Vừa",
+     "Hơi rộng",
+     "Hơi chật",
+     "Không vừa, chưa được đổi"
+    ]
+   },
+   {
+    "kind": "yesno",
+    "content": "Đồng chí có được cấp phát quân trang đủ và đúng thời gian không?",
+    "options": [
+     "Có",
+     "Không"
+    ]
+   },
+   {
+    "kind": "multi",
+    "content": "Đồng chí đang thiếu hoặc cần đổi vật dụng nào?",
+    "options": [
+     "Quân phục",
+     "Giày",
+     "Dép",
+     "Chăn, màn",
+     "Tất, khăn",
+     "Không thiếu"
+    ],
+    "other": true
+   },
+   {
+    "kind": "yesno",
+    "content": "Khi quân trang bị hỏng, đồng chí có được đổi hoặc sửa kịp thời không?",
+    "options": [
+     "Có",
+     "Không"
+    ]
+   },
+   {
+    "kind": "text",
+    "content": "Đồng chí có đề xuất gì về quân trang, vật dụng cá nhân?",
+    "lines": 4
+   }
+  ],
+  "Chỗ ở, điện nước": [
+   {
+    "kind": "rating",
+    "content": "Đồng chí hài lòng ở mức nào về điều kiện ăn ở, sinh hoạt tại đơn vị?"
+   },
+   {
+    "kind": "grid",
+    "content": "Đồng chí đánh giá điều kiện sinh hoạt tại đơn vị:",
+    "options": [
+     "Phòng ở gọn gàng, thoáng mát",
+     "Điện chiếu sáng, quạt",
+     "Nước sinh hoạt, tắm giặt",
+     "Nhà vệ sinh sạch sẽ",
+     "Chỗ phơi quần áo"
+    ]
+   },
+   {
+    "kind": "single",
+    "content": "Nước sinh hoạt tại đơn vị có đủ dùng không?",
+    "options": [
+     "Luôn đủ",
+     "Thỉnh thoảng thiếu",
+     "Thường xuyên thiếu"
+    ]
+   },
+   {
+    "kind": "multi",
+    "content": "Theo đồng chí, đơn vị cần sửa chữa, bổ sung gì ở khu nhà ở?",
+    "options": [
+     "Quạt",
+     "Đèn",
+     "Giường, tủ",
+     "Nhà tắm, nhà vệ sinh",
+     "Chống dột, chống nóng"
+    ],
+    "other": true
+   },
+   {
+    "kind": "single",
+    "content": "Giấc ngủ của đồng chí tại đơn vị như thế nào?",
+    "options": [
+     "Ngủ đủ, ngon giấc",
+     "Ngủ được nhưng chưa sâu",
+     "Hay mất ngủ"
+    ],
+    "other": true
+   },
+   {
+    "kind": "text",
+    "content": "Đồng chí có đề xuất gì về chỗ ở và điều kiện sinh hoạt?",
+    "lines": 4
+   }
+  ],
+  "Quân y, sức khỏe": [
+   {
+    "kind": "rating",
+    "content": "Đồng chí hài lòng ở mức nào về việc khám, chữa bệnh của quân y đơn vị?"
+   },
+   {
+    "kind": "grid",
+    "content": "Đồng chí đánh giá công tác quân y:",
+    "options": [
+     "Khám và phát thuốc kịp thời",
+     "Thái độ của nhân viên quân y",
+     "Phòng bệnh theo mùa",
+     "Tuyên truyền giữ gìn sức khỏe"
+    ]
+   },
+   {
+    "kind": "yesno",
+    "content": "Khi ốm đau, đồng chí có được khám và điều trị kịp thời không?",
+    "options": [
+     "Có",
+     "Không"
+    ]
+   },
+   {
+    "kind": "yesno",
+    "content": "Đồng chí có được khám sức khỏe định kỳ không?",
+    "options": [
+     "Có",
+     "Không"
+    ]
+   },
+   {
+    "kind": "single",
+    "content": "Hiện nay đồng chí tự thấy sức khỏe của mình thế nào?",
+    "options": [
+     "Tốt",
+     "Khá",
+     "Trung bình",
+     "Yếu, cần được khám"
+    ]
+   },
+   {
+    "kind": "multi",
+    "content": "Đồng chí hay gặp vấn đề sức khỏe nào?",
+    "options": [
+     "Đau cơ, khớp",
+     "Bệnh ngoài da",
+     "Tiêu hóa",
+     "Cảm cúm",
+     "Mất ngủ",
+     "Không gặp"
+    ],
+    "other": true
+   },
+   {
+    "kind": "text",
+    "content": "Đồng chí có đề xuất gì về chăm sóc sức khỏe?",
+    "lines": 4
+   }
+  ],
+  "Phụ cấp, tài chính": [
+   {
+    "kind": "rating",
+    "content": "Đồng chí hài lòng ở mức nào về việc chi trả phụ cấp và các khoản được hưởng?"
+   },
+   {
+    "kind": "yesno",
+    "content": "Đồng chí có được nhận phụ cấp đầy đủ, đúng thời gian không?",
+    "options": [
+     "Có",
+     "Không"
+    ]
+   },
+   {
+    "kind": "yesno",
+    "content": "Các khoản được hưởng có được công khai rõ ràng tại đơn vị không?",
+    "options": [
+     "Có",
+     "Không"
+    ]
+   },
+   {
+    "kind": "single",
+    "content": "Đồng chí hiểu về các khoản mình được hưởng ở mức nào?",
+    "options": [
+     "Hiểu rõ",
+     "Hiểu một phần",
+     "Chưa hiểu rõ"
+    ]
+   },
+   {
+    "kind": "multi",
+    "content": "Đồng chí muốn được giải thích thêm về nội dung nào?",
+    "options": [
+     "Phụ cấp hằng tháng",
+     "Tiền ăn",
+     "Tiền tàu xe khi nghỉ phép",
+     "Chế độ khi xuất ngũ"
+    ],
+    "other": true
+   },
+   {
+    "kind": "yesno",
+    "content": "Có ai yêu cầu đồng chí đóng góp khoản nào ngoài quy định không?",
+    "options": [
+     "Có",
+     "Không"
+    ]
+   },
+   {
+    "kind": "text",
+    "content": "Đồng chí có ý kiến gì về phụ cấp và công khai tài chính?",
+    "lines": 4
+   }
+  ],
+  "Nghỉ phép, thăm gặp": [
+   {
+    "kind": "rating",
+    "content": "Đồng chí hài lòng ở mức nào về việc giải quyết nghỉ phép, tranh thủ, ra ngoài?"
+   },
+   {
+    "kind": "single",
+    "content": "Việc xét cho nghỉ phép, tranh thủ có công bằng không?",
+    "options": [
+     "Công bằng",
+     "Tương đối công bằng",
+     "Chưa công bằng",
+     "Không rõ"
+    ]
+   },
+   {
+    "kind": "yesno",
+    "content": "Đồng chí có được giải quyết chế độ nghỉ theo đúng quy định không?",
+    "options": [
+     "Có",
+     "Không"
+    ]
+   },
+   {
+    "kind": "grid",
+    "content": "Đồng chí đánh giá việc tổ chức thăm gặp của gia đình:",
+    "options": [
+     "Nơi đón tiếp thân nhân",
+     "Thời gian thăm gặp",
+     "Thái độ đón tiếp"
+    ]
+   },
+   {
+    "kind": "single",
+    "content": "Đồng chí liên lạc với gia đình bao lâu một lần?",
+    "options": [
+     "Hằng tuần",
+     "Vài tuần một lần",
+     "Hằng tháng",
+     "Ít hơn"
+    ]
+   },
+   {
+    "kind": "text",
+    "content": "Đồng chí có đề xuất gì về nghỉ phép và thăm gặp gia đình?",
+    "lines": 4
+   }
+  ],
+  "Huấn luyện, học tập": [
+   {
+    "kind": "rating",
+    "content": "Đồng chí hài lòng ở mức nào về công tác huấn luyện của đơn vị?"
+   },
+   {
+    "kind": "grid",
+    "content": "Đồng chí đánh giá công tác huấn luyện:",
+    "options": [
+     "Nội dung dễ hiểu, sát thực tế",
+     "Phương pháp hướng dẫn của cán bộ",
+     "Vật chất, thao trường",
+     "Bảo đảm an toàn",
+     "Thời gian nghỉ giữa giờ"
+    ]
+   },
+   {
+    "kind": "single",
+    "content": "Cường độ huấn luyện hiện nay so với sức khỏe của đồng chí?",
+    "options": [
+     "Nhẹ",
+     "Vừa sức",
+     "Hơi nặng",
+     "Quá sức"
+    ]
+   },
+   {
+    "kind": "yesno",
+    "content": "Giờ nghỉ, ngày nghỉ có được bảo đảm đúng quy định không?",
+    "options": [
+     "Có",
+     "Không"
+    ]
+   },
+   {
+    "kind": "multi",
+    "content": "Nội dung huấn luyện nào đồng chí thấy khó nhất?",
+    "options": [
+     "Đội ngũ",
+     "Bắn súng",
+     "Chiến thuật",
+     "Thể lực",
+     "Chính trị"
+    ],
+    "other": true
+   },
+   {
+    "kind": "text",
+    "content": "Đồng chí có đề xuất gì để huấn luyện tốt hơn?",
+    "lines": 4
+   }
+  ],
+  "Văn hóa, tinh thần": [
+   {
+    "kind": "rating",
+    "content": "Đồng chí hài lòng ở mức nào về đời sống văn hóa, tinh thần tại đơn vị?"
+   },
+   {
+    "kind": "multi",
+    "content": "Đồng chí muốn đơn vị tổ chức thêm hoạt động nào?",
+    "options": [
+     "Thi đấu thể thao",
+     "Văn nghệ",
+     "Xem phim",
+     "Đọc sách, báo",
+     "Giao lưu, kết nghĩa"
+    ],
+    "other": true
+   },
+   {
+    "kind": "grid",
+    "content": "Đồng chí đánh giá các hoạt động sau:",
+    "options": [
+     "Thể thao",
+     "Văn nghệ",
+     "Đọc sách, báo, nghe đài, xem truyền hình",
+     "Sinh hoạt ngày nghỉ"
+    ]
+   },
+   {
+    "kind": "single",
+    "content": "Tinh thần của đồng chí thời gian gần đây như thế nào?",
+    "options": [
+     "Vui vẻ, yên tâm công tác",
+     "Bình thường",
+     "Có lúc lo lắng, căng thẳng",
+     "Thường xuyên lo lắng, muốn được gặp cán bộ"
+    ]
+   },
+   {
+    "kind": "yesno",
+    "content": "Đồng chí có người để tâm sự khi gặp chuyện khó khăn không?",
+    "options": [
+     "Có",
+     "Không"
+    ]
+   },
+   {
+    "kind": "text",
+    "content": "Đồng chí mong muốn điều gì để đời sống tinh thần tốt hơn?",
+    "lines": 4
+   }
+  ],
+  "Dân chủ, đoàn kết": [
+   {
+    "kind": "rating",
+    "content": "Đồng chí hài lòng ở mức nào về việc thực hiện dân chủ ở đơn vị?"
+   },
+   {
+    "kind": "grid",
+    "content": "Đồng chí đánh giá mối quan hệ trong đơn vị:",
+    "options": [
+     "Cán bộ gần gũi, tôn trọng chiến sĩ",
+     "Đồng đội đoàn kết, giúp đỡ nhau",
+     "Khen thưởng, kỷ luật công bằng",
+     "Ý kiến được lắng nghe và trả lời"
+    ]
+   },
+   {
+    "kind": "single",
+    "content": "Khi có ý kiến, đồng chí có mạnh dạn phản ánh với cán bộ không?",
+    "options": [
+     "Luôn mạnh dạn",
+     "Tùy việc",
+     "Còn ngại",
+     "Không dám phản ánh"
+    ]
+   },
+   {
+    "kind": "single",
+    "content": "Ý kiến của đồng chí trước đây được giải quyết thế nào?",
+    "options": [
+     "Kịp thời",
+     "Có giải quyết nhưng chậm",
+     "Chưa được giải quyết",
+     "Chưa từng có ý kiến"
+    ]
+   },
+   {
+    "kind": "yesno",
+    "content": "Đồng chí có từng bị xúc phạm hoặc đối xử không đúng mực trong đơn vị không?",
+    "options": [
+     "Có",
+     "Không"
+    ]
+   },
+   {
+    "kind": "multi",
+    "content": "Đồng chí muốn phản ánh ý kiến bằng cách nào?",
+    "options": [
+     "Đối thoại dân chủ",
+     "Gặp trực tiếp cán bộ",
+     "Hòm thư góp ý",
+     "Phiếu lấy ý kiến"
+    ],
+    "other": true
+   },
+   {
+    "kind": "text",
+    "content": "Đồng chí muốn phản ánh, đề đạt điều gì với chỉ huy đơn vị?",
+    "lines": 5
+   }
+  ],
+  "Chính sách, việc làm": [
+   {
+    "kind": "rating",
+    "content": "Đồng chí hài lòng ở mức nào về việc thực hiện chính sách hậu phương quân đội?"
+   },
+   {
+    "kind": "yesno",
+    "content": "Gia đình đồng chí hiện có khó khăn cần đơn vị quan tâm không?",
+    "options": [
+     "Có",
+     "Không"
+    ]
+   },
+   {
+    "kind": "single",
+    "content": "Sau khi hoàn thành nghĩa vụ, đồng chí dự định làm gì?",
+    "options": [
+     "Phục vụ lâu dài trong Quân đội",
+     "Học nghề",
+     "Học đại học, cao đẳng",
+     "Đi làm",
+     "Chưa có dự định"
+    ]
+   },
+   {
+    "kind": "multi",
+    "content": "Đồng chí muốn được tư vấn về nội dung nào?",
+    "options": [
+     "Học nghề",
+     "Giới thiệu việc làm",
+     "Thi tuyển sinh quân sự",
+     "Xuất khẩu lao động",
+     "Vay vốn làm ăn"
+    ],
+    "other": true
+   },
+   {
+    "kind": "single",
+    "content": "Đồng chí hiểu về chế độ, chính sách khi xuất ngũ ở mức nào?",
+    "options": [
+     "Hiểu rõ",
+     "Hiểu một phần",
+     "Chưa được phổ biến"
+    ]
+   },
+   {
+    "kind": "text",
+    "content": "Đồng chí có nguyện vọng gì về chính sách và việc làm?",
+    "lines": 4
+   }
+  ],
+  "Nội dung khác": [
+   {
+    "kind": "text",
+    "content": "Điều gì ở đơn vị làm đồng chí hài lòng nhất?",
+    "lines": 3
+   },
+   {
+    "kind": "text",
+    "content": "Điều gì đồng chí mong đơn vị thay đổi sớm nhất?",
+    "lines": 3
+   },
+   {
+    "kind": "text",
+    "content": "Ý kiến, đề xuất khác của đồng chí:",
+    "lines": 5
+   }
+  ]
+ },
+ "templates": [
+  {
+   "name": "Chế độ, quyền lợi tổng hợp",
+   "icon": "clipboard-list",
+   "description": "Đủ các nhóm chế độ, dùng cho đợt lấy ý kiến định kỳ",
+   "pick": [
+    [
+     "Ăn uống, nuôi dưỡng",
+     [
+      0,
+      3
+     ]
+    ],
+    [
+     "Quân trang, vật dụng",
+     [
+      0,
+      3
+     ]
+    ],
+    [
+     "Chỗ ở, điện nước",
+     [
+      0,
+      2
+     ]
+    ],
+    [
+     "Quân y, sức khỏe",
+     [
+      0,
+      2
+     ]
+    ],
+    [
+     "Phụ cấp, tài chính",
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     "Nghỉ phép, thăm gặp",
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     "Văn hóa, tinh thần",
+     [
+      0
+     ]
+    ],
+    [
+     "Dân chủ, đoàn kết",
+     [
+      0,
+      3
+     ]
+    ],
+    [
+     "Nội dung khác",
+     [
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Khảo sát nhanh một trang",
+   "icon": "sparkles",
+   "description": "Vài câu gọn trên một tờ, làm trong 5 phút",
+   "pick": [
+    [
+     "Ăn uống, nuôi dưỡng",
+     [
+      0
+     ]
+    ],
+    [
+     "Chỗ ở, điện nước",
+     [
+      0
+     ]
+    ],
+    [
+     "Dân chủ, đoàn kết",
+     [
+      0
+     ]
+    ],
+    [
+     "Văn hóa, tinh thần",
+     [
+      3
+     ]
+    ],
+    [
+     "Nội dung khác",
+     [
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Ăn uống, nuôi dưỡng",
+   "icon": "utensils",
+   "description": "Chất lượng bữa ăn, vệ sinh và phục vụ của nhà ăn",
+   "pick": [
+    [
+     "Ăn uống, nuôi dưỡng",
+     [
+      0,
+      1,
+      5,
+      2,
+      3,
+      4,
+      7
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Quân trang và chỗ ở",
+   "icon": "shirt",
+   "description": "Quân trang được cấp, phòng ở, điện nước sinh hoạt",
+   "pick": [
+    [
+     "Quân trang, vật dụng",
+     [
+      0,
+      2,
+      3,
+      4
+     ]
+    ],
+    [
+     "Chỗ ở, điện nước",
+     [
+      1,
+      2,
+      3,
+      5
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Quân y và sức khỏe",
+   "icon": "heart-pulse",
+   "description": "Khám chữa bệnh, tình hình sức khỏe của chiến sĩ",
+   "pick": [
+    [
+     "Quân y, sức khỏe",
+     [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Phụ cấp và nghỉ phép",
+   "icon": "wallet",
+   "description": "Chi trả, công khai tài chính và chế độ nghỉ",
+   "pick": [
+    [
+     "Phụ cấp, tài chính",
+     [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    [
+     "Nghỉ phép, thăm gặp",
+     [
+      0,
+      1,
+      2,
+      5
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Dân chủ và đời sống tinh thần",
+   "icon": "handshake",
+   "description": "Quan hệ cán bộ, chiến sĩ và hoạt động văn hóa",
+   "pick": [
+    [
+     "Dân chủ, đoàn kết",
+     [
+      0,
+      1,
+      2,
+      3,
+      6
+     ]
+    ],
+    [
+     "Văn hóa, tinh thần",
+     [
+      0,
+      1,
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Trước khi xuất ngũ",
+   "icon": "briefcase",
+   "description": "Nguyện vọng, dự định và nhu cầu tư vấn việc làm",
+   "pick": [
+    [
+     "Chính sách, việc làm",
+     [
+      2,
+      3,
+      4,
+      1
+     ]
+    ],
+    [
+     "Nội dung khác",
+     [
+      0,
+      1,
+      2
+     ]
+    ]
+   ]
+  }
+ ]
+}
